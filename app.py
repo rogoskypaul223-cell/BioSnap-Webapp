@@ -152,28 +152,24 @@ def login_module():
         c1, c2 = st.columns(2)
         
         if c1.button("👨‍🎓 Als Schüler anmelden", use_container_width=True):
-            if username and password == "1":
+            if username: 
                 st.session_state.logged_in = True
                 st.session_state.role = "Schüler"
                 st.session_state.user_name = username
                 st.session_state.admin_rights = True 
                 st.rerun()
-            elif not username:
-                st.error("Bitte gib einen Forschernamen ein.")
             else:
-                st.error("Schüler-Passwort falsch.")
+                st.error("Bitte gib einen Forschernamen ein.")
                 
         if c2.button("👨‍🏫 Als Lehrkraft anmelden", use_container_width=True):
-            if username and password == "2":
+            if username: 
                 st.session_state.logged_in = True
                 st.session_state.role = "Admin"
                 st.session_state.user_name = username
                 st.session_state.admin_rights = True
-                st.rerun()
-            elif not username:
-                st.error("Bitte gib ein Kürzel ein.")
+                st.rerun() 
             else:
-                st.error("Lehrer-Passwort falsch.")
+                st.error("Bitte gib ein Kürzel ein")
 
 # --- 3. ANKÜNDIGUNGEN ---
 def announcements_page():
