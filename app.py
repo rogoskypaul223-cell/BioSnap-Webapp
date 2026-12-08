@@ -4,7 +4,7 @@ import random
 import streamlit.components.v1 as components
 # Import des QR-Code Scanners für Streamlit
 try:
-    from streamlit_qrcode_scanner import st_qrcode_scanner
+    from streamlit_qrcode_scanner import qrcode_scanner as st_qrcode_scanner
 except ImportError:
     # Fallback-Hinweis, falls das Paket in der Umgebung noch fehlt
     pass
